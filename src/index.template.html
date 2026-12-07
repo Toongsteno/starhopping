@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060d">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>StarHopping</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main>
+  <section class="tab" id="tab-tonight"></section>
+  <section class="tab" id="tab-hop"></section>
+  <section class="tab" id="tab-seasons"></section>
+  <section class="tab" id="tab-tools"></section>
+  <section class="tab" id="tab-gear"></section>
+  <section class="tab" id="tab-more"></section>
+</main>
+<div id="obsbar"></div>
+<nav id="tabs" aria-label="Sezioni"></nav>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="skyfs" role="dialog" aria-modal="true" aria-label="Mappa del cielo"><canvas id="skybig"></canvas><div class="skybar"><button class="btn sm" data-act="skyzoom" data-arg="0.8" aria-label="Riduci">&minus;</button><button class="btn sm" data-act="skyzoom" data-arg="1.25" aria-label="Ingrandisci">+</button><button class="btn sm pri" data-act="skyclose">Chiudi</button></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="filein" hidden>
+<script>
+{{ENGINE}}
+</script>
+<script>
+{{CATALOG}}
+</script>
+<script>
+{{SHOWERS}}
+</script>
+<script>
+(function(){
+'use strict';
+{{APP}}
+})();
+</script>
+</body>
+</html>

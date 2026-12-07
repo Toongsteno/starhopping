@@ -1,0 +1,15 @@
+global.window=global;global.Engine=require('../src/engine.js');global.Catalog=require('../src/catalog.js');
+global.document={querySelector(){},querySelectorAll(){return[]}};global.localStorage={getItem(){return null},setItem(){}};
+const fs=require('fs');
+const code=fs.readFileSync(__dirname+'/../src/app1.js','utf8')+'\n;global.T={S:()=>S,load,rebuildObjects,compute,buildRoutes,computeSeason,assess,activeInst,allInst,SNAPf:()=>SNAP,nearbyOf,I0:I0,findObject,rec};';
+(0,eval)(code);
+T.load();T.rebuildObjects();
+console.time('compute');const s=T.compute();console.timeEnd('compute');
+console.log('recs',s.recs.length,'sunAlt',s.sunNow.toFixed(1),'ref',s.ref.toISOString());
+const vis=s.recs.filter(r=>r.visible).map(r=>r.o.id);console.log('visibili:',vis.length,vis.slice(0,30).join(', '));
+console.log('zen',s.alerts.zen.map(z=>z.r.o.id+' '+z.zd.toFixed(1)).slice(0,5),'prox',s.alerts.prox.slice(0,6).map(p=>p.a.o.id+'-'+p.b.o.id+' '+p.min.toFixed(2)));
+console.time('routes');const R=T.buildRoutes();console.timeEnd('routes');R.forEach(r=>console.log(r.title,r.steps.length,'stops:',r.steps.map(x=>x.key.slice(2)).join(' > ')));
+console.time('season');const se=T.computeSeason('cur');console.timeEnd('season');console.log('stagione',se.key,'righe',se.rows.length);
+const m31=T.rec(T.findObject('M31'));const a=T.assess(m31,T.activeInst());console.log('M31 eye',a.level,a.margin.toFixed(2),a.why.join(' | '));
+const m42=T.rec(T.findObject('NGC 1976'));console.log('M42 alt',m42.alt.toFixed(1),'rise/set',m42.ev.rises.length,m42.ev.sets.length,'circ',m42.circ);
+const pol=T.rec(T.findObject('Polaris'));console.log('Polaris circ',pol.circ,pol.alt.toFixed(1));

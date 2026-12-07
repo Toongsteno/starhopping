@@ -1,0 +1,9 @@
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/sh_bg</item>
+        <item name="android:statusBarColor">@color/sh_bg</item>
+        <item name="android:navigationBarColor">@color/sh_bg</item>
+        <item name="android:colorBackground">@color/sh_bg</item>
+    </style>
+    <color name="sh_bg">#04060D</color>
+</resources>
